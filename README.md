@@ -80,7 +80,7 @@ Add this to your Claude Desktop config (**Settings → Developer → Edit Config
 
 ## 📊 Evaluation
 
-`eval.py` runs 30 hand-written questions through the same retriever and LLM the app uses. For each question, `eval_results.csv` records the answer, the pages retrieved, whether the correct page was among them, and how long the answer took.
+`eval.py` runs 30 hand-written questions through the same retriever and LLM the app uses. For each question, `eval_results.csv` records the answer, the pages retrieved, whether the correct page was among them, and how long the answer took. I added the `score` and `notes` columns after grading.
 
 | Question type | Count | What it tests | Right page retrieved |
 |---|---|---|---|
@@ -105,6 +105,7 @@ I ran the same 30 questions through Claude Desktop, using only the `search_paper
 | Claude + `search_paper` | **26** | 3 | 1 |
 
 - Claude correctly answered 4 of the 5 questions the chatbot got wrong, and refused all 3 unanswerable ones.
+- It scored lower than the chatbot on 2 cross-section questions (22 and 23), where its answers left out a key point.
 - Its one wrong answer looks like a search miss: it couldn't find the number of outlier papers when asked directly, but gave the right number in a broader question about all the clusters.
 - **Caveats:** this is a single run, with questions asked in batches of 10. It compares two full setups, so part of the gain likely comes from Claude being a stronger model that can search more than once.
 

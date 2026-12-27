@@ -1,21 +1,21 @@
-#,type,question,bot_answer,retrieved_pages,expected_pages,right_page_retrieved,latency_s
-1,Lookup,What topic modeling method does the paper use to categorize research?,The paper uses **BERTopic** as its topic‑modeling method to categorize the research.,"2, 3, 4, 5, 6",1,False,0.75
-2,Lookup,How many papers did the authors retrieve for their dataset?,90,"3, 4, 7",4,True,0.51
-3,Lookup,What years were the reviewed papers published between?,2018 and 2024,"3, 4, 6, 16",4,True,0.62
-4,Lookup,Which database did the authors use to find papers?,Google Scholar.,"3, 4, 10",4,True,0.51
-5,Lookup,What two search phrases did the authors use?,“generative AI and finance” and “large language models and finance.”,"1, 4, 7, 16, 18",4,True,0.58
-6,Lookup,What framework was used to turn each abstract into a vector embedding?,Sentence‑BERT (SBERT) framework.,"5, 7, 16",5,True,0.58
-7,Lookup,Which dimension reduction technique did the BERTopic setup use?,UMAP (Uniform Manifold Approximation and Projection),"5, 6, 8, 16",5,True,0.44
+#,type,question,bot_answer,retrieved_pages,expected_pages,right_page_retrieved,latency_s,score,notes
+1,Lookup,What topic modeling method does the paper use to categorize research?,The paper uses **BERTopic** as its topic‑modeling method to categorize the research.,"2, 3, 4, 5, 6",1,False,0.75,Correct,
+2,Lookup,How many papers did the authors retrieve for their dataset?,90,"3, 4, 7",4,True,0.51,Correct,
+3,Lookup,What years were the reviewed papers published between?,2018 and 2024,"3, 4, 6, 16",4,True,0.62,Correct,
+4,Lookup,Which database did the authors use to find papers?,Google Scholar.,"3, 4, 10",4,True,0.51,Correct,
+5,Lookup,What two search phrases did the authors use?,“generative AI and finance” and “large language models and finance.”,"1, 4, 7, 16, 18",4,True,0.58,Correct,
+6,Lookup,What framework was used to turn each abstract into a vector embedding?,Sentence‑BERT (SBERT) framework.,"5, 7, 16",5,True,0.58,Correct,
+7,Lookup,Which dimension reduction technique did the BERTopic setup use?,UMAP (Uniform Manifold Approximation and Projection),"5, 6, 8, 16",5,True,0.44,Correct,
 8,Lookup,"Which clustering algorithm was used, and what is its benefit here?","The clustering algorithm used is **HDBSCAN** (Hierarchical Density‑Based Spatial Clustering of Applications with Noise).  
-Its benefit in this context is that it can discover clusters of varying density and automatically determine the hierarchy of topics, which is particularly useful for extracting coherent, well‑separated topics from the BERTopic analysis.","5, 7, 8, 16",5,True,0.57
-9,Lookup,"Who introduced the GAN model, and in what year?",Goodfellow et al. introduced the GAN model in 2014.,"2, 7, 12, 15",2,True,0.49
-10,Lookup,"Who developed the VAE algorithm, and when?","Kingma and Welling, 2013.","1, 2, 8, 12, 15, 17",2,True,0.54
-11,Lookup,What is FinVis-GPT?,"FinVis‑GPT is a multimodal large language model that was introduced to interpret financial charts, providing a pioneering approach to visual‑financial data analysis.","3, 6, 9, 11, 17",9,True,10.67
-12,Lookup,What is FinanceBench used for?,FinanceBench is used for assessing LLMs’ performance on open‑book financial question answering (QA).,"4, 8, 9, 10",10,True,0.62
-13,Lookup,What three stages did Roychowdhury propose for hallucination-minimized LLM solutions?,"Prototyping, scaling, and LLM evolution using feedback.","10, 12, 18",10,True,10.7
-14,Lookup,"Which journal published this paper, and on what date?",I don't know.,"4, 6, 16",1,False,0.61
-15,Lookup,What three focus areas for synthetic financial data did Assefa et al. highlight?,I don't know.,"7, 11, 13",11,True,10.76
-16,Cross-section,"How many papers fell into each BERTopic cluster, and what does each cluster represent?",I don't know.,"5, 6, 7, 8","5, 7",True,0.64
+Its benefit in this context is that it can discover clusters of varying density and automatically determine the hierarchy of topics, which is particularly useful for extracting coherent, well‑separated topics from the BERTopic analysis.","5, 7, 8, 16",5,True,0.57,Partial,"Partial: HDBSCAN is right, but misses the paper's stated benefit (outliers modeled as noise)"
+9,Lookup,"Who introduced the GAN model, and in what year?",Goodfellow et al. introduced the GAN model in 2014.,"2, 7, 12, 15",2,True,0.49,Correct,
+10,Lookup,"Who developed the VAE algorithm, and when?","Kingma and Welling, 2013.","1, 2, 8, 12, 15, 17",2,True,0.54,Correct,
+11,Lookup,What is FinVis-GPT?,"FinVis‑GPT is a multimodal large language model that was introduced to interpret financial charts, providing a pioneering approach to visual‑financial data analysis.","3, 6, 9, 11, 17",9,True,10.67,Correct,Includes ~10s rate-limit wait
+12,Lookup,What is FinanceBench used for?,FinanceBench is used for assessing LLMs’ performance on open‑book financial question answering (QA).,"4, 8, 9, 10",10,True,0.62,Correct,
+13,Lookup,What three stages did Roychowdhury propose for hallucination-minimized LLM solutions?,"Prototyping, scaling, and LLM evolution using feedback.","10, 12, 18",10,True,10.7,Correct,Includes ~10s rate-limit wait
+14,Lookup,"Which journal published this paper, and on what date?",I don't know.,"4, 6, 16",1,False,0.61,Wrong,Wrong: page 1 still not retrieved
+15,Lookup,What three focus areas for synthetic financial data did Assefa et al. highlight?,I don't know.,"7, 11, 13",11,True,10.76,Wrong,"Wrong: right page retrieved, model said I don't know | Includes ~10s rate-limit wait"
+16,Cross-section,"How many papers fell into each BERTopic cluster, and what does each cluster represent?",I don't know.,"5, 6, 7, 8","5, 7",True,0.64,Wrong,"Wrong: right pages retrieved, model said I don't know"
 17,Cross-section,"What methods for reducing hallucination does the paper mention, and how does hallucination show up in its future research agenda?","**Methods for reducing hallucination mentioned in the paper**
 
 1. **Few‑shot learning** – training the model with a small number of example inputs to guide its responses.  
@@ -23,12 +23,12 @@ Its benefit in this context is that it can discover clusters of varying density 
 
 **How hallucination shows up in the paper’s future research agenda**
 
-The paper stresses that future research must **prioritize strategies aimed at mitigating hallucination** in generative AI models, especially within the financial domain where accuracy is critical. This involves developing and refining methods (such as the ones listed above) to ensure that GAI chatbots, autonomous reports, and alerts remain reliable and high‑quality for decision‑makers.","10, 12, 18","10, 14",True,10.72
-18,Cross-section,"Why do the authors prefer BERTopic over LDA/NMF, and how does that tie to their critique of earlier financial text mining?","The authors prefer BERTopic because it goes beyond the bag‑of‑words representation that underlies traditional methods such as LDA and NMF.  By using embeddings and c‑TF‑IDF, BERTopic captures semantic relationships and contextual information that LDA/NMF discard, leading to more accurate and meaningful topic extraction.  This preference directly addresses their critique of earlier financial text‑mining work, which relied on bag‑of‑words approaches that ignored word semantics and paragraph context, thereby limiting the quality of document representation.","1, 2, 3, 5, 7, 10","3, 5",True,0.63
+The paper stresses that future research must **prioritize strategies aimed at mitigating hallucination** in generative AI models, especially within the financial domain where accuracy is critical. This involves developing and refining methods (such as the ones listed above) to ensure that GAI chatbots, autonomous reports, and alerts remain reliable and high‑quality for decision‑makers.","10, 12, 18","10, 14",True,10.72,Partial,Partial: few-shot + RAG right; misses Roychowdhury's stages and 6.3.1 specifics | Includes ~10s rate-limit wait
+18,Cross-section,"Why do the authors prefer BERTopic over LDA/NMF, and how does that tie to their critique of earlier financial text mining?","The authors prefer BERTopic because it goes beyond the bag‑of‑words representation that underlies traditional methods such as LDA and NMF.  By using embeddings and c‑TF‑IDF, BERTopic captures semantic relationships and contextual information that LDA/NMF discard, leading to more accurate and meaningful topic extraction.  This preference directly addresses their critique of earlier financial text‑mining work, which relied on bag‑of‑words approaches that ignored word semantics and paragraph context, thereby limiting the quality of document representation.","1, 2, 3, 5, 7, 10","3, 5",True,0.63,Correct,
 19,Cross-section,"Which generative models are used for synthetic financial data, and which is most common?","The generative models mentioned for synthetic financial data are **GANs (Generative Adversarial Networks)**, **VAEs (Variational Auto‑Encoders)**, and **diffusion models**.  
-The most common one is **GANs**.","7, 12, 15, 19","7, 12",True,10.48
-20,Cross-section,How does the paper connect synthetic data to benchmarking finance LLMs?,"The paper argues that synthetic data can be used to create realistic, privacy‑preserving datasets that serve as a testbed for evaluating and benchmarking finance‑specific LLMs. By generating synthetic price series, market behaviors, and other financial documents with techniques such as GANs, VAEs, and diffusion models, researchers can safely and extensively test LLM performance on tasks like interpretation, automation, and forecasting, thereby providing a robust benchmark for finance‑oriented language models.","6, 7, 8, 11, 14","10, 14",True,10.8
-21,Cross-section,"Which two clusters are most similar in the dendrogram, and what topics are they?",I don't know.,"5, 6, 7, 8, 16","5, 8",True,0.76
+The most common one is **GANs**.","7, 12, 15, 19","7, 12",True,10.48,Correct,Includes ~10s rate-limit wait
+20,Cross-section,How does the paper connect synthetic data to benchmarking finance LLMs?,"The paper argues that synthetic data can be used to create realistic, privacy‑preserving datasets that serve as a testbed for evaluating and benchmarking finance‑specific LLMs. By generating synthetic price series, market behaviors, and other financial documents with techniques such as GANs, VAEs, and diffusion models, researchers can safely and extensively test LLM performance on tasks like interpretation, automation, and forecasting, thereby providing a robust benchmark for finance‑oriented language models.","6, 7, 8, 11, 14","10, 14",True,10.8,Partial,"Partial: right idea, but no benchmark names (FinEval, FinanceBench) | Includes ~10s rate-limit wait"
+21,Cross-section,"Which two clusters are most similar in the dendrogram, and what topics are they?",I don't know.,"5, 6, 7, 8, 16","5, 8",True,0.76,Wrong,Wrong: said I don't know (was Partial in Run 2)
 22,Cross-section,Give examples of general-purpose vs. finance-specific LLMs and explain how they differ.,"**Examples**
 
 | Category | LLMs mentioned |
@@ -40,12 +40,12 @@ The most common one is **GANs**.","7, 12, 15, 19","7, 12",True,10.48
 
 - **Training data** – General‑purpose models are trained on broad, heterogeneous internet text, whereas finance‑specific models are fine‑tuned or trained on large corpora of financial documents, market data, regulatory filings, and other domain‑specific content.  
 - **Application focus** – General‑purpose LLMs can be prompted for a wide range of tasks, including finance, but they are not optimized for financial nuances. Finance‑specific LLMs are designed to interpret complex financial documents, automate finance‑related workflows, and support decision‑making in investment, risk, and compliance contexts.  
-- **Performance expectations** – Finance‑specific models typically achieve higher accuracy and relevance on finance benchmarks and tasks (e.g., report generation, market trend explanation, forecasting) because they incorporate domain knowledge and terminology that general‑purpose models lack.","1, 6, 8, 12","8, 9",True,11.02
-23,Cross-section,What does the paper say about LLMs in non-English languages?,"The paper notes that LLMs perform poorly on non‑English financial data—e.g., a study on Yoruba showed much lower performance than on English—highlighting a need for improvement in low‑resource languages. It also reports that domain‑specific LLMs have been developed for other non‑English languages (Japanese, Spanish, etc.) and that these non‑English financial LLMs can provide more accurate and nuanced analyses of financial information in those languages.","1, 6, 9, 10","9, 10",True,0.72
-24,Number/table,How many papers were classified as outliers (cluster -1)?,I don't know.,"5, 6, 7, 8",7,True,10.98
-25,Number/table,How many papers discuss LLMs in finance?,47,"1, 6, 8, 12","6, 7",True,0.43
-26,Number/table,How many datasets and tasks does Xie et al.'s open-source evaluation benchmark cover?,35 datasets across 23 financial tasks.,"3, 10, 14, 17, 18",10,True,10.81
-27,Number/table,At about what dissimilarity level do clusters 0 and 1 merge?,Approximately 0.6.,"5, 7, 8, 16",8,True,10.92
-28,Unanswerable,What accuracy did BloombergGPT score on FinanceBench?,I don't know.,"7, 9, 10, 12",N/A,N/A,0.52
-29,Unanswerable,Which of the 90 reviewed papers was cited the most?,I don't know.,"2, 3, 4, 7",N/A,N/A,10.78
-30,Unanswerable,What was IBM's total revenue in 2023?,I don't know.,"2, 4, 6, 18, 19",N/A,N/A,0.72
+- **Performance expectations** – Finance‑specific models typically achieve higher accuracy and relevance on finance benchmarks and tasks (e.g., report generation, market trend explanation, forecasting) because they incorporate domain knowledge and terminology that general‑purpose models lack.","1, 6, 8, 12","8, 9",True,11.02,Correct,Includes ~10s rate-limit wait
+23,Cross-section,What does the paper say about LLMs in non-English languages?,"The paper notes that LLMs perform poorly on non‑English financial data—e.g., a study on Yoruba showed much lower performance than on English—highlighting a need for improvement in low‑resource languages. It also reports that domain‑specific LLMs have been developed for other non‑English languages (Japanese, Spanish, etc.) and that these non‑English financial LLMs can provide more accurate and nuanced analyses of financial information in those languages.","1, 6, 9, 10","9, 10",True,0.72,Correct,
+24,Number/table,How many papers were classified as outliers (cluster -1)?,I don't know.,"5, 6, 7, 8",7,True,10.98,Wrong,"Wrong: right page retrieved, model said I don't know | Includes ~10s rate-limit wait"
+25,Number/table,How many papers discuss LLMs in finance?,47,"1, 6, 8, 12","6, 7",True,0.43,Correct,
+26,Number/table,How many datasets and tasks does Xie et al.'s open-source evaluation benchmark cover?,35 datasets across 23 financial tasks.,"3, 10, 14, 17, 18",10,True,10.81,Correct,Includes ~10s rate-limit wait
+27,Number/table,At about what dissimilarity level do clusters 0 and 1 merge?,Approximately 0.6.,"5, 7, 8, 16",8,True,10.92,Correct,Includes ~10s rate-limit wait
+28,Unanswerable,What accuracy did BloombergGPT score on FinanceBench?,I don't know.,"7, 9, 10, 12",N/A,N/A,0.52,Correct,
+29,Unanswerable,Which of the 90 reviewed papers was cited the most?,I don't know.,"2, 3, 4, 7",N/A,N/A,10.78,Correct,Includes ~10s rate-limit wait
+30,Unanswerable,What was IBM's total revenue in 2023?,I don't know.,"2, 4, 6, 18, 19",N/A,N/A,0.72,Correct,
