@@ -97,7 +97,7 @@ Add this to your Claude Desktop config (**Settings → Developer → Edit Config
 
 ### Claude vs. the chatbot
 
-I ran the same 30 questions through Claude Desktop, using only the `search_paper` tool, and graded the answers by hand with the same rubric.
+I ran the same 30 questions through Claude Desktop, using only the `search_paper` tool, and graded the answers by hand with the same rubric. All answers and grades are in [`eval_results_mcp.csv`](eval_results_mcp.csv).
 
 | | Correct | Partial | Wrong |
 |---|---|---|---|
@@ -155,7 +155,8 @@ Results are written to `eval_results.csv`.
 ├── ingest.py           # PDF → chunks → embeddings → Pinecone
 ├── rag_chain.py        # Retriever + LLM + prompt chain (used by eval.py)
 ├── eval.py             # 30-question evaluation script
-├── eval_results.csv    # Latest evaluation results
+├── eval_results.csv    # Latest evaluation results (chatbot)
+├── eval_results_mcp.csv # Claude + search_paper answers and grades
 ├── mcp_server.py       # MCP server: search_paper, ask_paper and get_page tools
 ├── requirements-mcp.txt # Extra dependency for the MCP server
 ├── docs/               # README images
