@@ -56,6 +56,7 @@ flowchart LR
 |---|---|---|
 | `search_paper(query, k=6)` | Matching passages with page numbers | The AI app calling it |
 | `ask_paper(question)` | A finished answer and the pages it read, or "I don't know" | This project's own prompt and LLM |
+| `get_page(page_number)` | The full text of one PDF page | The AI app calling it |
 
 **Set it up** (after steps 1–3 of Setup and Installation below):
 ```bash
@@ -142,7 +143,7 @@ Results are written to `eval_results.csv`.
 ├── rag_chain.py        # Retriever + LLM + prompt chain (used by eval.py)
 ├── eval.py             # 30-question evaluation script
 ├── eval_results.csv    # Latest evaluation results
-├── mcp_server.py       # MCP server: search_paper and ask_paper tools
+├── mcp_server.py       # MCP server: search_paper, ask_paper and get_page tools
 ├── requirements-mcp.txt # Extra dependency for the MCP server
 ├── docs/               # README images
 ├── data/               # Source PDF
