@@ -18,6 +18,7 @@ A deployed retrieval-augmented generation (RAG) chatbot that answers questions a
 - **Grounded answers with citations:** the app shows the page numbers and source passages behind every answer, and says "I don't know" when the paper doesn't cover the question
 - **Measured with an eval set:** answer accuracy improved from **18/30 to 22/30** after tuning retrieval and the prompt. The retriever finds the correct page for **25 of 27** answerable questions, and the bot correctly refuses **3 of 3** questions the paper can't answer.
 - **Deployed:** live on Streamlit Community Cloud, with API keys stored in Streamlit Secrets and retry handling for rate limits and dropped connections
+- **Usable from Claude:** an MCP server exposes the paper as tools, so Claude Desktop can search it and cite pages
 
 ---
 
@@ -42,6 +43,37 @@ flowchart LR
 | Retrieval | Similarity search, **k = 6** | Raising k from the default improved recall on questions that span sections |
 | LLM | `openai/gpt-oss-20b` on Groq, temperature 0.3 | Low latency and low temperature for factual answers |
 | Prompt | Answer **only** from the context, or reply "I don't know" | Keeps the model from making things up |
+
+---
+
+## 🔌 Use It from Claude (MCP Server)
+
+`mcp_server.py` exposes this project through the [Model Context Protocol](https://modelcontextprotocol.io), so an AI app like Claude Desktop can use the paper as a data source.
+
+![Claude Desktop calling search_paper and citing page 10](docs/mcp-demo.png)
+
+| Tool | Returns | Who writes the answer |
+|---|---|---|
+| `search_paper(query, k=6)` | Matching passages with page numbers | The AI app calling it |
+| `ask_paper(question)` | A finished answer and the pages it read, or "I don't know" | This project's own prompt and LLM |
+
+**Set it up** (after steps 1–3 of [Setup](#-setup-and-installation)):
+```bash
+pip install -r requirements-mcp.txt
+```
+Add this to your Claude Desktop config (**Settings → Developer → Edit Config**), using the full paths on your machine, then restart the app:
+```json
+{
+  "mcpServers": {
+    "genai-finance-paper": {
+      "command": "/full/path/to/rag-chatbot/venv/bin/python",
+      "args": ["/full/path/to/rag-chatbot/mcp_server.py"]
+    }
+  }
+}
+```
+
+> **Limitation:** the server controls what its tools return, not what the AI app says next. In testing, `ask_paper` correctly answered "I don't know" to an out-of-scope question, and Claude then added a figure from its own knowledge, labeled as unverified.
 
 ---
 
@@ -110,6 +142,9 @@ Results are written to `eval_results.csv`.
 ├── rag_chain.py        # Retriever + LLM + prompt chain (used by eval.py)
 ├── eval.py             # 30-question evaluation script
 ├── eval_results.csv    # Latest evaluation results
+├── mcp_server.py       # MCP server: search_paper and ask_paper tools
+├── requirements-mcp.txt # Extra dependency for the MCP server
+├── docs/               # README images
 ├── data/               # Source PDF
 └── requirements.txt
 ```
