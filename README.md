@@ -1,6 +1,6 @@
 # RAG Document Chatbot for Generative AI in Finance
 
-A deployed retrieval-augmented generation (RAG) chatbot that answers questions about the research paper *A Comprehensive Review of Generative AI in Finance* (FinTech, 2024). Every answer cites the PDF pages it came from. I also built a 30-question eval set to measure how well it works.
+A deployed retrieval-augmented generation (RAG) chatbot that answers questions about the research paper *A Comprehensive Review of Generative AI in Finance* (FinTech, 2024). Answers cite the PDF pages they came from. A 30-question eval set measures how well it works.
 
 **🔗 Live demo:** [sameekshas-rag-chatbot.streamlit.app](https://sameekshas-rag-chatbot.streamlit.app)
 
@@ -16,7 +16,7 @@ A deployed retrieval-augmented generation (RAG) chatbot that answers questions a
 
 - **End-to-end RAG pipeline:** PDF ingestion and chunking, sentence-transformer embeddings, a Pinecone vector index, and LLM answer generation through Groq
 - **Grounded answers with citations:** the app shows the page numbers and source passages behind every answer, and says "I don't know" when the paper doesn't cover the question
-- **Measured with an eval set:** answer accuracy improved from **18/30 to 22/30** after tuning retrieval and the prompt. The retriever finds the correct page for **25 of 27** answerable questions, and the bot correctly refuses **3 of 3** questions the paper can't answer.
+- **Measured with an eval set:** answer accuracy improved from **18/30 to 22/30** after tuning retrieval and the prompt. The retriever finds a correct page for **25 of 27** answerable questions, and the bot correctly refuses **3 of 3** questions the paper can't answer.
 - **Deployed:** live on Streamlit Community Cloud, with API keys stored in Streamlit Secrets and retry handling for rate limits and dropped connections
 - **Usable from Claude:** an MCP server exposes the paper as tools, so Claude Desktop can search it and cite pages
 
@@ -40,7 +40,7 @@ flowchart LR
 | Chunking | `RecursiveCharacterTextSplitter`, 500 characters, 50 overlap | Small chunks keep each retrieved passage focused on one idea |
 | Embeddings | `sentence-transformers/all-MiniLM-L6-v2` (384 dimensions) | Fast, free, and strong for semantic search |
 | Vector store | Pinecone serverless index, cosine similarity | Managed and persistent, so the deployed app doesn't re-embed on every load |
-| Retrieval | Similarity search, **k = 6** | Raising k from the default improved recall on questions that span sections |
+| Retrieval | Similarity search, **k = 6** | Raising k from 3 to 6 improved right-page retrieval from 22/27 to 25/27 |
 | LLM | `openai/gpt-oss-20b` on Groq, temperature 0.3 | Low latency and low temperature for factual answers |
 | Prompt | Answer **only** from the context, or reply "I don't know" | Keeps the model from making things up |
 
@@ -80,9 +80,11 @@ Add this to your Claude Desktop config (**Settings → Developer → Edit Config
 
 ## 📊 Evaluation
 
-`eval.py` runs 30 hand-written questions through the same retriever and LLM the app uses. For each question, `eval_results.csv` records the answer, the pages retrieved, whether the correct page was among them, and how long the answer took. I added the `score` and `notes` columns after grading.
+`eval.py` runs 30 questions through the same retrieval settings, prompt, and LLM as the app. For each question it records the answer, the pages retrieved, whether an expected page was among them, and how long the answer took. The graded results, with expected answers, scores, and notes, are in [`eval_results.csv`](eval_results.csv).
 
-| Question type | Count | What it tests | Right page retrieved |
+**Grading:** *Correct* has the key facts and adds nothing the paper doesn't say. *Partial* misses part of the expected answer or adds an unsupported detail. *Wrong* is a wrong answer, or "I don't know" when the paper has the answer.
+
+| Question type | Count | What it tests | At least one right page retrieved |
 |---|---|---|---|
 | Lookup | 15 | A single fact from one section | 13 / 15 |
 | Cross-section | 8 | Combining information from 2+ pages | 8 / 8 |
@@ -90,14 +92,14 @@ Add this to your Claude Desktop config (**Settings → Developer → Edit Config
 | Unanswerable | 3 | Correctly saying "I don't know" | 3 / 3 refused ✅ |
 
 **Answer accuracy:** 18/30 → **22/30** after two changes:
-1. Raised retrieval `k` to 6, so questions that span sections get all the passages they need
-2. Wrote a stricter grounding prompt that tells the model to read every passage for specific numbers and names, and not to add outside facts
+1. Raised retrieval `k` from 3 to 6, so the model sees more of the relevant passages (18 → 20)
+2. Wrote a stricter grounding prompt that tells the model to read every passage for specific numbers and names, and not to add outside facts (20 → 22)
 
 **Latency:** median answer time is about 0.7 seconds. Some answers take around 10 seconds when the Groq free tier rate-limits a request and the retry logic waits.
 
 ### Claude vs. the chatbot
 
-I ran the same 30 questions through Claude Desktop, using only the `search_paper` tool, and graded the answers by hand with the same rubric. All answers and grades are in [`eval_results_mcp.csv`](eval_results_mcp.csv).
+I ran the same 30 questions through Claude Desktop, using only the `search_paper` tool, and graded the answers with the same rubric. All answers and grades are in [`eval_results_mcp.csv`](eval_results_mcp.csv).
 
 | | Correct | Partial | Wrong |
 |---|---|---|---|
@@ -106,7 +108,7 @@ I ran the same 30 questions through Claude Desktop, using only the `search_paper
 
 - Claude correctly answered 4 of the 5 questions the chatbot got wrong, and refused all 3 unanswerable ones.
 - It scored lower than the chatbot on 2 cross-section questions (22 and 23), where its answers left out a key point.
-- Its one wrong answer looks like a search miss: it couldn't find the number of outlier papers when asked directly, but gave the right number in a broader question about all the clusters.
+- Its one wrong answer was a search miss: asking directly for the number of outlier papers doesn't return the table that has it, even at `k=15`. A broader question about all the clusters did find it.
 - **Caveats:** this is a single run, with questions asked in batches of 10. It compares two full setups, so part of the gain likely comes from Claude being a stronger model that can search more than once.
 
 ---
@@ -132,7 +134,7 @@ Both have free tiers: [Pinecone](https://www.pinecone.io/) and [Groq](https://co
 ```bash
 python ingest.py
 ```
-This chunks the PDF, embeds the chunks, and creates and fills a Pinecone index named `rag-chatbot`.
+This chunks the PDF, embeds the chunks, and creates and fills a Pinecone index named `rag-chatbot`. Any vectors already in that index are cleared first.
 
 **4. Run the app**
 ```bash
@@ -143,9 +145,9 @@ streamlit run app.py
 ```bash
 python eval.py
 ```
-Results are written to `eval_results.csv`.
+Results are written to `eval_run.csv`, so the graded files aren't overwritten.
 
-> **Using your own document:** replace `data/document.pdf`, re-run `ingest.py`, and update the questions in `eval.py`.
+> **Using your own document:** replace `data/document.pdf`, re-run `ingest.py`, update the questions in `eval.py`, and change the paper's title and descriptions in `app.py` and `mcp_server.py`.
 
 ---
 
@@ -154,9 +156,9 @@ Results are written to `eval_results.csv`.
 ```
 ├── app.py              # Streamlit chat UI with page citations
 ├── ingest.py           # PDF → chunks → embeddings → Pinecone
-├── rag_chain.py        # Retriever + LLM + prompt chain (used by eval.py)
+├── rag_chain.py        # Retriever + LLM + prompt chain (used by eval.py and mcp_server.py)
 ├── eval.py             # 30-question evaluation script
-├── eval_results.csv    # Latest evaluation results (chatbot)
+├── eval_results.csv    # Chatbot answers and grades
 ├── eval_results_mcp.csv # Claude + search_paper answers and grades
 ├── mcp_server.py       # MCP server: search_paper, ask_paper and get_page tools
 ├── requirements-mcp.txt # Extra dependency for the MCP server
@@ -172,7 +174,7 @@ Results are written to `eval_results.csv`.
 - **Score answer correctness automatically** with an LLM grader or exact-match checks, so every eval run measures accuracy and not just retrieval
 - **Fix the 2 retrieval misses** on lookup questions about page 1 (title page facts). Try hybrid search (BM25 plus embeddings) or a reranker.
 - **Experiment with chunking:** compare chunk sizes and semantic chunking against the current 500-character split
-- **Add monitoring** for latency, refusal rate, and token usage in production
+- **Add monitoring** for latency, refusal rate, and token usage in the live app
 - **Support multiple documents**, with per-document filtering in Pinecone metadata
 
 ---

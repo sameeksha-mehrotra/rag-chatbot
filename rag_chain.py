@@ -12,14 +12,14 @@ from typing import Optional, List
 
 load_dotenv()
 
-# Custom LLM that calls HF Inference API directly
-class HFInferenceLLM(LLM):
+# Custom LLM that calls the Groq API directly
+class GroqLLM(LLM):
     api_key: str
-    model_id: str = "microsoft/Phi-3.5-mini-instruct"
+    model_id: str = "openai/gpt-oss-20b"
 
     @property
     def _llm_type(self) -> str:
-        return "huggingface_inference"
+        return "groq"
 
     def _call(self, prompt: str, stop: Optional[List[str]] = None, **kwargs) -> str:
         headers = {
@@ -27,7 +27,7 @@ class HFInferenceLLM(LLM):
             "Content-Type": "application/json"
         }
         payload = {
-            "model": "openai/gpt-oss-20b",
+            "model": self.model_id,
             "messages": [{"role": "user", "content": prompt}],
             "max_tokens": 1024,
             "temperature": 0.3,
@@ -50,9 +50,6 @@ class HFInferenceLLM(LLM):
         if response.status_code != 200:
             return f"API Error: {response.text}"
         return response.json()["choices"][0]["message"]["content"]
-        if response.status_code != 200:
-            return f"API Error: {response.text}"
-        return response.json()["choices"][0]["message"]["content"]
 
 # Load embeddings
 embeddings = HuggingFaceEmbeddings(
@@ -72,10 +69,7 @@ retriever = vectorstore.as_retriever(
 )
 
 # LLM
-llm = HFInferenceLLM(
-    api_key=os.getenv("GROQ_API_KEY"),
-    model_id="microsoft/Phi-3.5-mini-instruct"
-)
+llm = GroqLLM(api_key=os.getenv("GROQ_API_KEY"))
 
 # Prompt
 prompt = PromptTemplate.from_template("""

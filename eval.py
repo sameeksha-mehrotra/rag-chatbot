@@ -1,9 +1,10 @@
 """
 Grade the RAG chatbot against the 30-question eval set.
 
-It writes eval_results.csv with, for each question: the bot's answer,
+It writes eval_run.csv with, for each question: the bot's answer,
 which PDF pages were retrieved, whether the right page was among them,
-and how long the whole answer took.
+and how long the whole answer took. Graded results are kept separately in
+eval_results.csv, so a new run never overwrites them.
 """
 
 import csv
@@ -12,7 +13,7 @@ import time
 
 from langchain_core.prompts import PromptTemplate
 
-# Reuse the exact retriever, LLM and helper the app is built on
+# Same retriever and LLM settings as app.py
 from rag_chain import retriever, llm, format_docs
 
 # Same prompt as app.py, so the scores reflect the live app
@@ -100,14 +101,14 @@ def main():
         })
         print(f"    pages {retrieved} | right page: {right_page} | {latency}s\n")
 
-    with open("eval_results.csv", "w", newline="", encoding="utf-8") as f:
+    with open("eval_run.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         writer.writeheader()
         writer.writerows(rows)
 
     hits = [r for r in rows if r["right_page_retrieved"] is True]
     answerable = [r for r in rows if r["right_page_retrieved"] != "N/A"]
-    print("Done. Saved eval_results.csv")
+    print("Done. Saved eval_run.csv")
     print(f"Right page retrieved: {len(hits)} / {len(answerable)}")
     print(f"Median latency: {statistics.median(r['latency_s'] for r in rows):.2f}s")
 
