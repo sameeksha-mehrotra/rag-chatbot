@@ -1,9 +1,10 @@
 """
 MCP server for the RAG chatbot.
 
-Lets an MCP client such as Claude Desktop use the project as two tools:
+Lets an MCP client such as Claude Desktop use the project as three tools:
   search_paper - returns matching passages with page numbers (Pinecone only)
   ask_paper    - runs the full chatbot and returns an answer with its source pages
+  get_page     - returns text from a specific PDF page
 
 It reuses the retriever, prompt and LLM from rag_chain.py, the module eval.py grades.
 The client starts this file itself and talks to it over stdin/stdout, so never
@@ -18,6 +19,8 @@ from dotenv import load_dotenv
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import BaseModel, Field
+
+from langchain_community.document_loaders import PyPDFLoader
 
 # The client may start us from any folder, so point at this project's .env directly
 load_dotenv(Path(__file__).parent / ".env")
@@ -97,6 +100,16 @@ def ask_paper(question: Question) -> Answer:
     pages = [] if refused else sorted({p for p in map(page_of, docs) if p is not None})
     return Answer(answer=text.strip(), pages=pages)
 
+@mcp.tool()
+def get_page(page_number: int) -> str:
+    """Get text from a specific PDF page. Use when the user asks about a page by number 
+    or when search_paper returns a passage that's cut off mid-sentence"""
+    pdf_path = Path(__file__).parent/"data/document.pdf"
+    loader = PyPDFLoader(pdf_path)
+    documents = loader.load()
+    if page_number < 1 or page_number > len(documents):
+        raise ToolError("Invalid page number. Must be 1-"+str(len(documents)))
+    return documents[page_number-1].page_content
 
 if __name__ == "__main__":
     mcp.run()
