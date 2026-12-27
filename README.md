@@ -57,7 +57,7 @@ flowchart LR
 | `search_paper(query, k=6)` | Matching passages with page numbers | The AI app calling it |
 | `ask_paper(question)` | A finished answer and the pages it read, or "I don't know" | This project's own prompt and LLM |
 
-**Set it up** (after steps 1–3 of [Setup](#-setup-and-installation)):
+**Set it up** (after steps 1–3 of Setup and Installation below):
 ```bash
 pip install -r requirements-mcp.txt
 ```
