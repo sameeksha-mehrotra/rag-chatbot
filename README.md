@@ -95,6 +95,19 @@ Add this to your Claude Desktop config (**Settings → Developer → Edit Config
 
 **Latency:** median answer time is about 0.7 seconds. Some answers take around 10 seconds when the Groq free tier rate-limits a request and the retry logic waits.
 
+### Claude vs. the chatbot
+
+I ran the same 30 questions through Claude Desktop, using only the `search_paper` tool, and graded the answers by hand with the same rubric.
+
+| | Correct | Partial | Wrong |
+|---|---|---|---|
+| This chatbot (gpt-oss-20b) | 22 | 3 | 5 |
+| Claude + `search_paper` | **26** | 3 | 1 |
+
+- Claude correctly answered 4 of the 5 questions the chatbot got wrong, and refused all 3 unanswerable ones.
+- Its one wrong answer looks like a search miss: it couldn't find the number of outlier papers when asked directly, but gave the right number in a broader question about all the clusters.
+- **Caveats:** this is a single run, with questions asked in batches of 10. It compares two full setups, so part of the gain likely comes from Claude being a stronger model that can search more than once.
+
 ---
 
 ## 👩🏽‍💻 Setup and Installation
